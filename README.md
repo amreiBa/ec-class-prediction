@@ -2,9 +2,9 @@
 
 Multi-class classification of enzymes into their seven main Enzyme Commission (EC) classes based on protein sequence embeddings.
 
-This repository covers **Part 2** (EC class prediction) of a two-stage university project (*PBL, TUM, SoSe 25 – WiSe 25/26*). Part 1 (binary classification: enzyme vs. non-enzyme) was developed separately by a teammember. Part 2 was a shared task by a different team member and me.
-Contributions (Part 2):
-  Amrei Barfus (me): Data cleaning, MMseqs2 homology removal, multinomial regression (k-mer), final residual FNN model.
+This repository covers **Part 2** (EC class prediction) of a two-stage university project (*PBL, TUM, SoSe 25 – WiSe 25/26*). Part 1 (binary classification: enzyme vs. non-enzyme) was developed separately by a teammember. Part 2 was a shared task by a different team member and me.\
+Contributions (Part 2):\
+  Amrei Barfus (me): Data cleaning, MMseqs2 homology removal, multinomial regression (k-mer), final residual FNN model.\
   xy : Length correction, dataset statistics & stratification, Random Forest baseline.
 
 ## Context: Two-Stage Pipeline
