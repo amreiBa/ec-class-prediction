@@ -35,7 +35,6 @@ All models were evaluated using the Matthews Correlation Coefficient (MCC) due t
 - Combined two-stage pipeline (Model 1 + Model 2): Test MCC `0.80 ± 0.02` (`0.69 ± 0.06` under balanced evaluation).
 - Detailed dataset documentation and preprocessing steps can be found in [`data/README.md`](data/README.md).
 
-`[TODO: Optional hier Confusion Matrix Plot aus results/ einbinden, z. B. ![Confusion Matrix](results/cm_fnn.png)]`
 
 ## Limitations & Next Steps
 - Only predicts main EC classes (Level 1); no sub-classes (Levels 2–4).
@@ -43,8 +42,14 @@ All models were evaluated using the Matthews Correlation Coefficient (MCC) due t
 - Strong taxonomic bias in UniProtKB (overrepresentation of model organisms such as human, mouse, yeast, *A. thaliana*, and *E. coli*).
 - Future work: include sub-class prediction, test further class-imbalance handling (e.g. focal loss), refactor scripts into a single runnable pipeline with unit tests.
 
-## Usage
-```bash
-git clone [https://github.com/](https://github.com/)[TODO: USERNAME]/[TODO: REPO-NAME].git
-cd [TODO: REPO-NAME]
-pip install -r requirements.txt
+## Repository Structure & Workflow
+
+This repository documents the workflow and final models of our university project rather than a plug-and-play CLI pipeline.
+
+- `src/preprocessing/data_cleaning.py` – Validates amino acid sequences, checks EC number formatting, and removes exact duplicates.
+- `src/preprocessing/mmseqs2_1000.sh` – Clusters sequences with MMseqs2 to remove homologous redundancy.
+- `src/preprocessing/lengths_correction.py` - 
+- `src/classification/main.py` – Trains and evaluates the final residual FNN on precomputed ProtT5 embeddings (`.h5`).
+- `results/` – Key plots (loss curve, confusion matrix, model comparison).
+
+Dependencies are listed in `requirements.txt`.
