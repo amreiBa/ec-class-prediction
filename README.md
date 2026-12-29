@@ -44,12 +44,10 @@ All models were evaluated using the Matthews Correlation Coefficient (MCC) due t
 
 ## Repository Structure & Workflow
 
-This repository documents the workflow and final models of our university project rather than a plug-and-play CLI pipeline.
+This repository documents the workflow and final models of our university project rather than a pipeline.
 
 - `src/preprocessing/data_cleaning.py` – Validates amino acid sequences, checks EC number formatting, and removes exact duplicates.
 - `src/preprocessing/mmseqs2_1000.sh` – Clusters sequences with MMseqs2 to remove homologous redundancy.
 - `src/preprocessing/length_correction.py` - Filters out very short and very long sequences.
 - `src/classification/main.py` – Trains and evaluates the final residual FNN on precomputed ProtT5 embeddings (`.h5`).
 - `results/` – Key plots (loss curve, confusion matrix, model comparison).
-
-Dependencies are listed in `requirements.txt`.
