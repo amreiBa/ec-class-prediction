@@ -6,7 +6,7 @@ This repository covers **Part 2** (EC class prediction) of a two-stage universit
 
 Contributions (Part 2):
   - Amrei Barfus (me): Data cleaning, MMseqs2 homology removal, multinomial regression (k-mer), final residual FNN model.
-  - xy : Length correction, dataset statistics & stratification, Random Forest baseline.
+  - teammember : Length correction, dataset statistics & stratification, Random Forest baseline.
 
 ## Context: Two-Stage Pipeline
 1. **Model 1 – Enzyme Detection** *(not in this repo)*: Binary PyTorch FNN on ProtT5 embeddings (MCC: 0.85 ± 0.02 on test set).
@@ -25,12 +25,12 @@ All models were evaluated using the Matthews Correlation Coefficient (MCC) due t
 
 ## Results (EC-Class Prediction)
 
-| Model | Features | Validation MCC | Test MCC |
-| :--- | :--- | :---: | :---: |
-| Baseline | — | — | `0.0004` |
-| Multinomial Regression | k-mer counts (4,4) | `0.225 ± 0.002` | `[TODO]` |
-| Random Forest | AAC + AAindex + Length | `0.228 ± 0.002` | `[TODO]` |
-| **Functional FNN (Residual)** | **ProtT5 Embeddings** | **`0.820 ± 0.020`** | **`0.821 ± 0.011`** |
+| Model | Features | Bootstrap Validation Performance MCC |
+| :--- | :--- | :---: |
+| Baseline | — | — |
+| Multinomial Regression | k-mer counts (4,4) | `0.225 ± 0.002` |
+| Random Forest | AAC + AAindex + Length | `0.228 ± 0.002` |
+| **Functional FNN (Residual)** | **ProtT5 Embeddings** | **`0.820 ± 0.020`** | 
 
 - Combined two-stage pipeline (Model 1 + Model 2): Test MCC `0.80 ± 0.02` (`0.69 ± 0.06` under balanced evaluation).
 - Detailed dataset documentation and preprocessing steps can be found in [`data/README.md`](data/README.md).
@@ -48,7 +48,7 @@ This repository documents the workflow and final models of our university projec
 
 - `src/preprocessing/data_cleaning.py` – Validates amino acid sequences, checks EC number formatting, and removes exact duplicates.
 - `src/preprocessing/mmseqs2_1000.sh` – Clusters sequences with MMseqs2 to remove homologous redundancy.
-- `src/preprocessing/lengths_correction.py` - 
+- `src/preprocessing/lengths_correction.py` - Filters out very short and very long sequences.
 - `src/classification/main.py` – Trains and evaluates the final residual FNN on precomputed ProtT5 embeddings (`.h5`).
 - `results/` – Key plots (loss curve, confusion matrix, model comparison).
 
