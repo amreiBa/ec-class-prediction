@@ -2,7 +2,7 @@
 
 Multi-class classification of enzymes into their seven main Enzyme Commission (EC) classes based on protein sequence embeddings.
 
-This repository covers **Part 2** (EC class prediction) of a two-stage university project (*PBL, TUM, SoSe 25 – WiSe 25/26*). Part 1 (binary classification: enzyme vs. non-enzyme) was developed separately by a teammember.
+This repository covers **Part 2** (EC class prediction) of a two-stage university project (*PBL, TUM, SoSe 25 – WiSe 25/26*). Part 1 (binary classification: enzyme vs. non-enzyme) was developed separately by a teammember. Part 2 was a shared task by a different team member and me.
 
 ## Context: Two-Stage Pipeline
 1. **Model 1 – Enzyme Detection** *(not in this repo)*: Binary PyTorch FNN on ProtT5 embeddings (MCC: 0.85 ± 0.02 on test set).
