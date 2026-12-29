@@ -1,54 +1,46 @@
-# EC-Class Prediction
-Note: This repository focuses on *Part 2* (EC-Class Classification) of a two-stage university Machine Learning project.
+# Enzyme EC-Class Prediction
 
-Project Overview
-The overarching goal of our university project was to build a two-stage Machine Learning pipeline for protein classification:
-1. *Binary Classification:* Distinguishing between enzymes and non-enzymatic proteins *(developed by another team member)*.
-2. *Multi-Class Classification (this repository):* Predicting the specific **Enzyme Commission (EC) class** of identified enzymes based on their amino acid sequences.
+Multi-class classification of enzymes into their seven main Enzyme Commission (EC) classes based on protein sequence embeddings.
 
-**Status:** University Proof of Concept (Completed as coursework, with clear potential for further optimization).
+This repository covers **Part 2** (EC class prediction) of a two-stage university project (*PBL, TUM, SoSe 25 – WiSe 25/26*). Part 1 (binary classification: enzyme vs. non-enzyme) was developed separately by a teammember.
 
----
+## Context: Two-Stage Pipeline
+1. **Model 1 – Enzyme Detection** *(not in this repo)*: Binary PyTorch FNN on ProtT5 embeddings (MCC: 0.85 ± 0.02 on test set).
+2. **Model 2 – EC-Class Prediction** *(this repo)*: Multi-class classification of identified enzymes into EC main classes 1–7.
 
-## 📊 Dataset & Preprocessing Pipeline
-Due to file size limits, the raw and intermediate datasets are not included in this repository. The data originates from **UniProtKB** (reviewed entries with experimental function annotation).
+## Approach & Models (Part 2)
+All models were evaluated using the Matthews Correlation Coefficient (MCC) due to strong class imbalances across EC classes.
 
-To ensure high data quality and prevent data leakage, the following preprocessing pipeline was implemented in `src/preprocessing/`:
-1. **Data Cleaning (`data_cleaning.py`):** Filtering and formatting raw UniProt records.
-2. **Sequence Clustering (`mmseqs2_1000.sh`):** Using MMSeqs2 to reduce sequence redundancy and prevent similar sequences from appearing in both train and test sets.
-3. **Length Correction & Organism Analysis:** Handling sequence length distributions and analyzing organism origins to detect potential biases.
-4. **Stratification:** Creating balanced/stratified train-test splits across EC classes.
+- **Multinomial Logistic Regression** (k-mer counts, `ngram_range=(4,4)`, `solver="lbfgs"`, `max_iter=1000`, `class_weight="balanced"`)
+  - Also tested with One-Hot encoding (36% acc), One-Hot + length (35% acc), and ProtT5 (17% acc).
+- **Random Forest** (`n_estimators=500`, `min_samples_leaf=2`, `class_weight="balanced"`) using `protlearn` features (AAC, AAindex, sequence length).
+- **Functional FNN with Residual Connection** *(final model)*
+  - Input: Per-protein ProtT5 embeddings (`1024` units)
+  - Architecture: 3 blocks / 5 Dense layers with residual shortcut in block 2 (`512 -> 256 (res) -> 128 -> 7 softmax`)
+  - Regularization: `BatchNormalization`, `Dropout` (`0.4`, `0.3`, `0.2`), `GELU` activation, `AdamW` optimizer
 
-### Feature Engineering (`src/features/`)
-* **Amino Acid Composition (`amino_acid_composition.py`):** Extracting frequency-based features from protein sequences.
-* **One-Hot Encoding (`one_hot_encoding.py`):** Sequence encoding for downstream model training.
+## Results (EC-Class Prediction)
 
----
-
-## 🤖 Model & Results
-*(Add your final metrics table or plot here once ready)*
-
-| Model | Features | Accuracy | Macro F1-Score |
+| Model | Features | Validation MCC | Test MCC |
 | :--- | :--- | :---: | :---: |
-| [z. B. Random Forest] | Amino Acid Composition | `[0.XX]` | `[0.XX]` |
-| [z. B. Neural Network / Model 2] | One-Hot Encoding | `[0.XX]` | `[0.XX]` |
+| Baseline | — | — | `0.0004` |
+| Multinomial Regression | k-mer counts (4,4) | `0.225 ± 0.002` | `[TODO]` |
+| Random Forest | AAC + AAindex + Length | `0.228 ± 0.002` | `[TODO]` |
+| **Functional FNN (Residual)** | **ProtT5 Embeddings** | **`0.820 ± 0.020`** | **`0.821 ± 0.011`** |
 
-*(Optional: Embed a confusion matrix or dataset statistics plot here: `![Results](results/confusion_matrix.png)`)*
+- Combined two-stage pipeline (Model 1 + Model 2): Test MCC `0.80 ± 0.02` (`0.69 ± 0.06` under balanced evaluation).
+- Detailed dataset documentation and preprocessing steps can be found in [`data/README.md`](data/README.md).
 
----
+`[TODO: Optional hier Confusion Matrix Plot aus results/ einbinden, z. B. ![Confusion Matrix](results/cm_fnn.png)]`
 
-## 🚀 Future Improvements (Backlog)
-Because this was developed within the scope of a university course, there are several clear next steps to improve performance:
-- [ ] **Modern Protein Embeddings:** Replace One-Hot Encoding / AAC with pre-trained protein language models (e.g., ESM-2 or ProtBERT).
-- [ ] **Class Imbalance:** Experiment further with class weights or focal loss for underrepresented EC classes.
-- [ ] **Hyperparameter Tuning:** Systematic optimization (e.g., via Optuna).
-- [ ] **Hierarchical Prediction:** Extend prediction from main EC classes (Level 1) to subclasses (Levels 2–4).
-- [ ] **Code Refactoring:** Add unit tests, CLI arguments, and a single reproducible pipeline script.
+## Limitations & Next Steps
+- Only predicts main EC classes (Level 1); no sub-classes (Levels 2–4).
+- Trimming extreme sequence lengths (5% at both ends) limits applicability to very short or very long proteins.
+- Strong taxonomic bias in UniProtKB (overrepresentation of model organisms such as human, mouse, yeast, *A. thaliana*, and *E. coli*).
+- Future work: include sub-class prediction, test further class-imbalance handling (e.g. focal loss), refactor scripts into a single runnable pipeline with unit tests.
 
----
-
-## ⚙️ Usage
-1. Clone this repository:
-   ```bash
-   git clone [https://github.com/](https://github.com/)<DEIN-USERNAME>/enzyme-ec-class-prediction.git
-   cd enzyme-ec-class-prediction
+## Usage
+```bash
+git clone [https://github.com/](https://github.com/)[TODO: USERNAME]/[TODO: REPO-NAME].git
+cd [TODO: REPO-NAME]
+pip install -r requirements.txt
